@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Fang — the sharpest bio link</title>
+    <meta name="description" content="Fang — the sharpest way to share who you are online. Claim your free bio link page." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Fang" />
+    <meta property="og:description" content="The sharpest way to share who you are online. Claim your free bio link page." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://discordbio.pages.dev/fang-logo.png" />
+    <meta property="og:url" content="https://discordbio.pages.dev" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Fang" />
+    <meta name="twitter:description" content="The sharpest way to share who you are online." />
+    <meta name="twitter:image" content="https://discordbio.pages.dev/fang-logo.png" />
+    <link rel="icon" type="image/png" href="/fang-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-CrvE-8m7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-kWMV4zS7.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <style>
+      #fang-auth-bar{position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;gap:12px;align-items:center;justify-content:center;padding:14px 20px;background:linear-gradient(90deg,#0b0b0f 0%,#1a1030 50%,#0b0b0f 100%);border-bottom:1px solid rgba(255,255,255,.08);font-family:Inter,system-ui,sans-serif;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+      #fang-auth-bar .fab-title{font-weight:700;font-size:16px;letter-spacing:.2px;margin-right:6px}
+      #fang-auth-bar .fab-sub{opacity:.75;font-size:13px;margin-right:12px}
+      #fang-auth-bar a.fab-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease}
+      #fang-auth-bar a.fab-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+      #fang-auth-bar a.fab-login{background:#fff;color:#0b0b0f}
+      #fang-auth-bar a.fab-signup{background:#5865F2;color:#fff}
+      #fang-auth-bar a.fab-signup svg{width:18px;height:18px}
+      #fang-auth-bar .fab-close{margin-left:8px;background:transparent;border:0;color:#fff;opacity:.6;cursor:pointer;font-size:18px;line-height:1}
+      body.fang-auth-bar-visible{padding-top:64px}
+      @media (max-width:640px){
+        #fang-auth-bar{flex-wrap:wrap;padding:10px 12px;gap:8px}
+        #fang-auth-bar .fab-sub{display:none}
+        #fang-auth-bar a.fab-btn{padding:9px 14px;font-size:13px}
+        body.fang-auth-bar-visible{padding-top:96px}
+      }
+    </style>
+    <script>
+      (function(){
+        try{
+          var p = window.location.pathname || "/";
+          if(p !== "/" && p !== "/index.html") return;
+          for(var i=0;i<localStorage.length;i++){
+            var k = localStorage.key(i);
+            if(k && k.indexOf("sb-")===0 && k.indexOf("-auth-token")>0){
+              try{
+                var v = JSON.parse(localStorage.getItem(k)||"null");
+                if(v && (v.access_token || (v.currentSession && v.currentSession.access_token))) return;
+              }catch(e){}
+            }
+          }
+          function mount(){
+            if(document.getElementById("fang-auth-bar")) return;
+            var bar = document.createElement("div");
+            bar.id = "fang-auth-bar";
+            bar.innerHTML = ''
+              + '<span class="fab-title">Fang</span>'
+              + '<span class="fab-sub">Claim your bio link — free forever.</span>'
+              + '<a class="fab-btn fab-login" href="/login">Log in</a>'
+              + '<a class="fab-btn fab-signup" href="/signup">'
+              +   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3.2a.07.07 0 0 0-.073.035c-.211.375-.446.865-.61 1.249a18.27 18.27 0 0 0-5.487 0 12.51 12.51 0 0 0-.617-1.249.07.07 0 0 0-.073-.035 19.74 19.74 0 0 0-3.76 1.169.06.06 0 0 0-.03.024C2.2 8.045 1.598 11.6 1.9 15.11a.08.08 0 0 0 .03.055 19.9 19.9 0 0 0 5.993 3.028.07.07 0 0 0 .076-.026c.462-.63.874-1.295 1.226-1.994a.07.07 0 0 0-.038-.098 13.1 13.1 0 0 1-1.872-.892.07.07 0 0 1-.007-.117c.126-.094.252-.192.372-.291a.07.07 0 0 1 .073-.01c3.927 1.793 8.18 1.793 12.061 0a.07.07 0 0 1 .074.009c.12.099.246.198.373.292a.07.07 0 0 1-.006.117 12.3 12.3 0 0 1-1.873.891.07.07 0 0 0-.037.099c.36.699.772 1.363 1.225 1.993a.07.07 0 0 0 .076.027 19.84 19.84 0 0 0 6.002-3.028.08.08 0 0 0 .031-.054c.5-4.055-.838-7.582-3.548-10.717a.06.06 0 0 0-.03-.025zM8.02 13.017c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.955 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+              +   'Sign up with Discord'
+              + '</a>'
+              + '<button class="fab-close" aria-label="Dismiss" onclick="document.body.classList.remove(&#39;fang-auth-bar-visible&#39;);this.parentNode.remove();sessionStorage.setItem(&#39;fang-auth-bar-dismissed&#39;,&#39;1&#39;)">×</button>';
+            document.body.appendChild(bar);
+            document.body.classList.add("fang-auth-bar-visible");
+          }
+          if(sessionStorage.getItem("fang-auth-bar-dismissed")==="1") return;
+          if(document.readyState === "loading"){
+            document.addEventListener("DOMContentLoaded", mount);
+          } else { mount(); }
+        }catch(e){}
+      })();
+    </script>
+  </body>
+</html>
