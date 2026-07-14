@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="profileTitle">Profile - Fang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #f8f9fa;
+      }
+
+      .profile-header {
+        background: white;
+        padding: 40px 20px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        background: #e5e7eb;
+        object-fit: cover;
+        border: 4px solid #667eea;
+      }
+
+      .display-name {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #0b0b0f;
+      }
+
+      .username {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      .bio {
+        color: #555;
+        font-size: 14px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .stats {
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        margin: 24px 0;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #667eea;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: #999;
+        margin-top: 4px;
+      }
+
+      .links-section {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #0b0b0f;
+      }
+
+      .link-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .link-card:hover {
+        border-color: #667eea;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .link-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .link-title {
+        flex: 1;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .link-arrow {
+        color: #999;
+      }
+
+      .badges-section {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        background: #f0f0f0;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #666;
+      }
+
+      .badge.earned {
+        background: #fef3c7;
+        border-color: #fcd34d;
+        color: #92400e;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: white;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+
+      .social-btn:hover {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+      }
+
+      .error {
+        text-align: center;
+        padding: 40px 20px;
+        color: #ef4444;
+        font-size: 16px;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 40px 20px;
+        color: #666;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="profileContainer"></div>
+
+    <script>
+      const urlParams = new URLSearchParams(window.location.pathname);
+      const username = window.location.pathname.split('/').pop();
+
+      async function loadProfile() {
+        const container = document.getElementById('profileContainer');
+
+        try {
+          const res = await fetch(`/api/profiles/${username}`);
+          const profile = await res.json();
+
+          if (!profile || profile.error) {
+            container.innerHTML = '<div class="error">Profile not found</div>';
+            return;
+          }
+
+          // Update page title
+          document.title = `${profile.display_name} - Fang`;
+          document.getElementById('profileTitle').textContent = `${profile.display_name} - Fang`;
+
+          // Record page view
+          await fetch(`/api/profiles/${username}/view`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              referrer: document.referrer || null,
+              country: null,
+            })
+          }).catch(() => {});
+
+          let html = `
+            <div class="profile-header">
+              ${profile.avatar_url ? `<img src="${profile.avatar_url}" alt="${profile.display_name}" class="avatar">` : '<div class="avatar"></div>'}
+              <div class="display-name">${profile.display_name}</div>
+              <div class="username">@${profile.username}</div>
+              ${profile.bio ? `<div class="bio">${profile.bio}</div>` : ''}
+              
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat-value">${profile.views_count || 0}</div>
+                  <div class="stat-label">Views</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">${profile.total_clicks || 0}</div>
+                  <div class="stat-label">Clicks</div>
+                </div>
+              </div>
+
+              ${profile.social_links && Object.keys(profile.social_links).length > 0 ? `
+                <div class="social-links">
+                  ${Object.entries(profile.social_links).map(([platform, url]) => {
+                    const icons = {
+                      twitter: '𝕏',
+                      github: '🐙',
+                      linkedin: 'in',
+                      youtube: '▶',
+                      instagram: '📷',
+                      tiktok: '♪'
+                    };
+                    return `<a href="${url}" target="_blank" rel="noopener" class="social-btn">${icons[platform] || '🔗'}</a>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+
+          // Add links section
+          if (profile.links && profile.links.length > 0) {
+            html += `
+              <div class="links-section">
+                <div class="section-title">Links</div>
+                ${profile.links.map(link => `
+                  <a href="${link.url}" target="_blank" rel="noopener" class="link-card">
+                    <div class="link-icon">${link.icon || '🔗'}</div>
+                    <div class="link-title">${link.title}</div>
+                    <div class="link-arrow">→</div>
+                  </a>
+                `).join('')}
+              </div>
+            `;
+          }
+
+          // Add badges section
+          if (profile.badges && profile.badges.length > 0) {
+            html += `
+              <div class="badges-section">
+                <div class="section-title">Badges</div>
+                <div class="badges">
+                  ${profile.badges.map(badge => `
+                    <div class="badge earned" title="${badge}">
+                      ⭐ ${badge.replace(/_/g, ' ')}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          container.innerHTML = html;
+        } catch (err) {
+          container.innerHTML = '<div class="error">Failed to load profile</div>';
+        }
+      }
+
+      // Load profile on page load
+      document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+  </body>
+</html>
